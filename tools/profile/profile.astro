@@ -84,7 +84,7 @@ const pg = (i: number) => String(i).padStart(2, '0');
 
     /* approach */
     .ap { grid-template-columns: repeat(5, 1fr); grid-template-rows: auto; align-content: center; gap: 14px; position: relative; }
-    .ap::before { content: ''; position: absolute; left: 6%; right: 6%; top: 37px; border-top: 2px dashed var(--p-300); z-index: 0; } .ap li { z-index: 1; }
+    .ap::before { content: none; position: absolute; left: 6%; right: 6%; top: 37px; border-top: 2px dashed var(--p-300); z-index: 0; } .ap li { z-index: 1; }
     .ap li { list-style: none; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px 16px; position: relative; display: flex; flex-direction: column; gap: .5rem; }
     .ap li .n { width: 38px; height: 38px; border-radius: 50%; background: var(--p-900); color: #fff; display: grid; place-items: center; font: 600 .85rem 'Space Grotesk'; margin-bottom: .6rem; box-shadow: 0 0 0 6px var(--bg); } .ap li h3 { font-size: 1.05rem; line-height: 1.2; color: var(--p-900); } .ap li p { font-size: .8rem; color: var(--muted); line-height: 1.5; }
     .ap-pill { display: flex; gap: 10px; margin-top: 16px; } .ap-pill li { list-style: none; font: 500 .72rem var(--mono); letter-spacing: .14em; text-transform: uppercase; padding: .55rem .9rem; border-radius: 6px; background: var(--p-900); color: #fff; }
