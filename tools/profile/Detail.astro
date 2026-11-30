@@ -1,0 +1,19 @@
+---
+import Laptop from './Laptop.astro';
+import { icons } from '../data/icons';
+const { svc, kicker, title, foot, lap2, num } = Astro.props;
+const ic = (n: string) => icons[n] ?? icons.shield;
+---
+<section class="pf">
+  <header class="pf-hd"><div><div class="kicker">{kicker}</div><h2>{title}</h2></div><div class="pf-brand"><img src="/logo.png" alt="" /><span><b>ZERIX</b><small>Securities</small></span></div></header>
+  <div class="pf-body dt" style={`--a:${svc.accent}`}>
+    <div class="dt-l">
+      <div class="dt-need"><span class="ico"><svg viewBox="0 0 100 100" set:html={ic(svc.icon)}></svg></span><div><h3>{svc.name}</h3><p>{svc.need}</p></div></div>
+      <div class="dt-what">{svc.what.map((w: string[], i: number) => <div><b>{String(i + 1).padStart(2, '0')}</b><h4>{w[0]}</h4><p>{w[1]}</p></div>)}</div>
+      <ol class="dt-how">{svc.how.map((h: string[], i: number) => <li><span>{i + 1}</span><div><b>{h[0]}</b><small>{h[1]}</small></div></li>)}</ol>
+      <slot />
+    </div>
+    <div class="dt-r"><Laptop svc={svc} tilt="a" />{lap2 && <Laptop svc={lap2} tilt="b" />}<div class="sv-pl">{svc.chips.map((c: string) => <span class="k">{c}</span>)}</div></div>
+  </div>
+  <footer class="pf-ft"><span>Zerix Securities · Company Profile 2026</span><span>zerixsecurities.com</span><b>{num}</b></footer>
+</section>

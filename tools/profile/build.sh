@@ -11,6 +11,7 @@ mkdir -p "$FONTS" "$WORK/public/fonts"
 F="$FONTS/node_modules/@fontsource"
 for w in 500 600 700; do cp "$F/space-grotesk/files/space-grotesk-latin-$w-normal.woff2" "$WORK/public/fonts/sg-$w.woff2"; done
 for w in 400 500; do cp "$F/ibm-plex-sans/files/ibm-plex-sans-latin-$w-normal.woff2" "$WORK/public/fonts/ps-$w.woff2"; cp "$F/ibm-plex-mono/files/ibm-plex-mono-latin-$w-normal.woff2" "$WORK/public/fonts/pm-$w.woff2"; done
+cp "$SRC/tools/profile/Detail.astro" "$WORK/src/components/PfDetail.astro"
 cp "$SRC/tools/profile/profile.astro" "$WORK/src/pages/profile-print.astro"
 ( cd "$WORK" && npx astro build >/dev/null && (npx astro preview --port 4399 >/tmp/pf-prev.log 2>&1 & echo $! >/tmp/pf.pid) )
 sleep 4
